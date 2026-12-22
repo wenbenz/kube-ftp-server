@@ -138,10 +138,6 @@ spec:
           hostPath:
             path: {{ .Values.persistence.hostPath }}
             type: Directory
-          {{- else if .Values.persistence.nfs.server }}
-          nfs:
-            server: {{ .Values.persistence.nfs.server }}
-            path: {{ required "persistence.nfs.path is required when persistence.nfs.server is set" .Values.persistence.nfs.path }}
           {{- else }}
           persistentVolumeClaim:
             claimName: {{ include "pureftpd.fullname" . }}-data

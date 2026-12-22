@@ -34,10 +34,6 @@ tls:
 persistence:
   enabled: true
   hostPath: ""
-  # Mount an NFS export directly instead of creating a PVC.
-  nfs:
-    server: ""
-    path: ""
   size: 1Gi
   storageClass: ""
   accessMode: ReadWriteOnce

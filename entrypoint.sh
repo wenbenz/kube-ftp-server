@@ -71,6 +71,7 @@ cmd_start() {
     -l "puredb:$PDB_FILE" \
     -u 1000 \
     -A \
+    -E \
     -j \
     -p "${PASV_MIN_PORT:-32100}:${PASV_MAX_PORT:-32110}" \
     -c "${MAX_CLIENTS:-10}" \
@@ -78,7 +79,7 @@ cmd_start() {
     -I 300
 
   [ -n "${PASV_ADDRESS:-}" ] && set -- "$@" -P "${PASV_ADDRESS}"
-  [ -f /etc/ssl/private/pure-ftpd.pem ] && set -- "$@" -Y 1
+  [ -f /etc/ssl/private/pure-ftpd.pem ] && set -- "$@" -Y 2
 
   exec pure-ftpd "$@"
 }
